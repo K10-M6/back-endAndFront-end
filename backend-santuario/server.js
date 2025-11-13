@@ -4,8 +4,8 @@ const avesroute=require('./rutas/avesroute');
 const cors = require('cors')
 
 app.use(cors({
-    origin: "http://localhost:5173/",
-    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    origin: "http://localhost:5173",
+    methods: ['GET', 'POST', 'DELETE'],
     allowedHeaders:['Content-Type']
 }))
 app.use(express.json())

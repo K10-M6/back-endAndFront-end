@@ -1,4 +1,4 @@
-  const { PrismaClient } = require('@prisma/client');
+const { PrismaClient } = require('@prisma/client');
 const { createAve } = require('../Controllers/AvesController');
 const prisma = new PrismaClient();
 

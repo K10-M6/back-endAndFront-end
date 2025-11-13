@@ -9,7 +9,7 @@ const AvesController = {
   async createAve(req, res) {
     const nuevaAve = req.body;
     const aveCreada = await Aveservice.createAve(nuevaAve);
-    res.status(201).json(aveCreada);
+    res.json({message: "ave creada", ave:aveCreada});
   },
 
   async actualizarAve(req, res) {
@@ -20,9 +20,8 @@ const AvesController = {
   },
 
   async eliminarAve(req, res) {
-    const { id } = req.params;
-    await Aveservice.eliminarAve(id);
-    res.status(204).send();
+    await Aveservice.eliminarAve(req.params.id);
+    res.json({message: "Ave eliminada",})
   }
 };
 
