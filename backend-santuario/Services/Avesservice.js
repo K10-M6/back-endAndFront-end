@@ -1,15 +1,14 @@
-const { PrismaClient } = require('@prisma/client');
+  const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 
 const Aveservice = {
+  //metodo para traer todas las aves
   async traerAves() {
     return await prisma.ave.findMany();
   },
 
-  async crearAve(data) {
-    return await prisma.ave.create({
-      data: data
-    });
+  async guardarAve(datos) {
+    return await prisma.ave.create({datos});
   },
 
   async actualizarAve(id, data) {

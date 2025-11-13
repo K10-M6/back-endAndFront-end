@@ -6,9 +6,9 @@ const AvesController = {
     res.json(avesillas);
   },
 
-  async crearAve(req, res) {
+  async createAve(req, res) {
     const nuevaAve = req.body;
-    const aveCreada = await Aveservice.crearAve(nuevaAve);
+    const aveCreada = await Aveservice.createAve(nuevaAve);
     res.status(201).json(aveCreada);
   },
 
