@@ -1,4 +1,5 @@
   const { PrismaClient } = require('@prisma/client');
+const { createAve } = require('../Controllers/AvesController');
 const prisma = new PrismaClient();
 
 const Aveservice = {
@@ -7,8 +8,10 @@ const Aveservice = {
     return await prisma.ave.findMany();
   },
 
-  async guardarAve(datos) {
-    return await prisma.ave.create({datos});
+  async createAve(data) {
+    return await prisma.ave.create({
+      data: data
+    });
   },
 
   async actualizarAve(id, data) {
